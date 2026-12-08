@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ryan Liang — The Four Aces</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b090c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="intro">
+<div id="dust" aria-hidden="true"></div>
+<header>
+<button id="brand" aria-label="Ryan Liang · Home"><span class="mark"><i></i><i></i></span>RyanL.</button>
+<div class="actions"><button id="language">EN</button><b></b><button id="contact" data-zh="联系我" data-en="Contact"></button><button id="menu" aria-label="菜单 / Menu"><i></i><i></i></button></div>
+</header>
+<main>
+<section id="intro" aria-label="Ryan Liang">
+<div id="floaters" aria-hidden="true"></div>
+<button id="start" aria-label="Ryan Liang · 点击开始 / Click to begin">
+<span class="overline"><em>✦</em>THE FOUR ACES<em>✦</em></span>
+<canvas id="name" aria-hidden="true">RYAN LIANG</canvas>
+<span class="begin"><span class="play"></span><span data-zh="点击开始" data-en="Click to begin"></span></span>
+</button>
+</section>
+<div id="spring" aria-hidden="true"></div>
+<section id="deck" hidden aria-label="四张 A / Four aces">
+<div class="overline"><em>✦</em><span data-zh="选择一张牌" data-en="PICK A CARD"></span><em>✦</em></div>
+<div id="rail"></div>
+<div id="captions">
+<button class="arrow" id="prev" aria-label="上一张 / Previous">←</button>
+<button id="open" aria-live="polite"><strong></strong><small></small></button>
+<button class="arrow" id="next" aria-label="下一张 / Next">→</button>
+</div>
+<div id="pips"></div>
+</section>
+<section id="page" hidden tabindex="-1"><div id="pageBody"></div></section>
+</main>
+<footer><span class="clock"><i></i>SHANGHAI <time></time></span><button id="skip"><span data-zh="跳过开场" data-en="Skip intro"></span><span class="to">⟶</span></button><button hidden id="again">↻　<span data-zh="重播开场" data-en="Replay intro"></span></button></footer>
+<dialog id="panel"><button id="close" aria-label="关闭 / Close">×</button><div id="panelBody"></div></dialog>
+<script src="app.js"></script>
+</body></html>
