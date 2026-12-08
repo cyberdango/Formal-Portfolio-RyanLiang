@@ -1,0 +1,40 @@
+name: Deploy portfolio v1 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Formal-Portfolio-RyanLiang/v1/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare portfolio files
+        working-directory: Formal-Portfolio-RyanLiang/v1
+        run: |
+          mkdir -p "$RUNNER_TEMP/portfolio-site"
+          cp index.html style.css app.js "$RUNNER_TEMP/portfolio-site/"
+          cp -R assets "$RUNNER_TEMP/portfolio-site/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
