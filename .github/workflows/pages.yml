@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Formal-Portfolio-RyanLiang/v1/**'
+      - 'index.html'
+      - 'style.css'
+      - 'app.js'
+      - 'assets/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,7 +30,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Prepare portfolio files
-        working-directory: Formal-Portfolio-RyanLiang/v1
         run: |
           mkdir -p "$RUNNER_TEMP/portfolio-site"
           cp index.html style.css app.js "$RUNNER_TEMP/portfolio-site/"
